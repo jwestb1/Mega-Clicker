@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Mega Clicker/Mega Clicker.vcxproj" />
+  <Project Path="Mega Clicker/Mega Clicker.vcxproj" Id="2e7dba84-a1ef-4f71-b1d5-c880032c2ea1" />
 </Solution>

@@ -4,6 +4,8 @@
 #include "framework.h"
 #include "Mega Clicker.h"
 #include "MainWindow.h"
+#include "RecorderWindow.h"
+#include "UnitTests.h"
 
 #pragma comment(linker, "/SUBSYSTEM:WINDOWS")
 
@@ -15,8 +17,14 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     UNREFERENCED_PARAMETER(hPrevInstance);
     UNREFERENCED_PARAMETER(lpCmdLine);
 
+    // Run unit tests in Debug builds
+#ifdef _DEBUG
+    RunUnitTests();
+#endif
+
     // Initialize
     MainWindow_Register(hInstance);
+    RecorderWindow_Register(hInstance);
 
     // Perform application initialization:
     if (!MainWindow_Init(hInstance, nCmdShow))

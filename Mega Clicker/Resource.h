@@ -28,3 +28,15 @@
 #define _APS_NEXT_SYMED_VALUE		110
 #endif
 #endif
+
+// New IDs for Recorder
+#define IDC_BTN_RECORDER_OPEN   3001
+#define IDC_BTN_REC_START       3002
+#define IDC_BTN_REC_STOP        3003
+#define IDC_BTN_REC_PLAY        3004
+#define IDC_BTN_REC_ABORT       3005
+#define IDC_BTN_REC_SAVE        3006
+#define IDC_BTN_REC_LOAD        3007
+#define IDC_STATIC_REC_STATUS   3008
+#define IDC_CHK_REC_LOOP        3009
+#define IDC_COMBO_MACRO_LIST    3010

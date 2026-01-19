@@ -3,6 +3,8 @@
 #include "Resource.h"
 #include "ClickerEngine.h"
 #include "ProfileManager.h"
+#include "MacroEngine.h"
+#include "RecorderWindow.h"
 #include <string>
 #include <vector>
 
@@ -167,6 +169,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
             HWND hLblF6 = CreateWindow(L"STATIC", L"Press F6 to Start/Stop", WS_CHILD | WS_VISIBLE | SS_CENTER, x, y + 35, w, 20, hWnd, NULL, g_hInst, NULL);
             SendMessage(hLblF6, WM_SETFONT, (WPARAM)hFont, TRUE);
 
+            // New Button for Recorder
+            HWND hBtnRec = CreateWindow(L"BUTTON", L"Open Macro Recorder", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, x, y + 60, w, 30, hWnd, (HMENU)IDC_BTN_RECORDER_OPEN, g_hInst, NULL);
+            SendMessage(hBtnRec, WM_SETFONT, (WPARAM)hFont, TRUE);
+
             UpdateConfigFromUI(hWnd);
         }
         break;
@@ -178,6 +184,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
 
             switch (wmId)
             {
+            case IDC_BTN_RECORDER_OPEN:
+                RecorderWindow_Open(g_hInst, hWnd);
+                break;
             case IDC_BTN_REFRESH:
                 RefreshProfiles(GetDlgItem(hWnd, IDC_COMBO_PROFILE));
                 break;
@@ -280,6 +289,8 @@ void SaveProfile(HWND hWnd) {
     GetDlgItemText(hWnd, IDC_EDIT_VARIANCE, buf, 256);
     config.variance = _wtof(buf);
 
+    config.macroName = MacroEngine::GetInstance().GetCurrentMacroName();
+
     ProfileManager::SaveProfile(name, config);
     MessageBox(hWnd, L"Profile Saved!", L"Success", MB_OK);
     RefreshProfiles(GetDlgItem(hWnd, IDC_COMBO_PROFILE));
@@ -302,6 +313,18 @@ void LoadProfile(HWND hWnd) {
     SetDlgItemText(hWnd, IDC_EDIT_KEY, config.keyChar.c_str());
     SetDlgItemText(hWnd, IDC_EDIT_DELAY, std::to_wstring(config.delay).c_str());
     SetDlgItemText(hWnd, IDC_EDIT_VARIANCE, std::to_wstring(config.variance).c_str());
+
+    if (!config.macroName.empty()) {
+        wchar_t path[MAX_PATH];
+        GetCurrentDirectory(MAX_PATH, path);
+        std::wstring macroPath = std::wstring(path) + L"\\macros\\" + config.macroName + L".mcs";
+        try {
+            MacroEngine::GetInstance().LoadScript(macroPath);
+        } catch (...) {
+            // Silently fail or log? For now we ignore as showing message boxes 
+            // during profile switching can be annoying if file is missing.
+        }
+    }
 
     UpdateConfigFromUI(hWnd);
 }
