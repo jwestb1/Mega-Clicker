@@ -128,19 +128,26 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ClickerEngine.cpp" />
+    <ClCompile Include="MacroEngine.cpp" />
     <ClCompile Include="MainWindow.cpp" />
     <ClCompile Include="Mega Clicker.cpp" />
     <ClCompile Include="ProfileManager.cpp" />
+    <ClCompile Include="RecorderWindow.cpp" />
+    <ClCompile Include="UnitTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ClickerEngine.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="MacroEngine.h" />
     <ClInclude Include="MainWindow.h" />
     <ClInclude Include="Mega Clicker.h" />
     <ClInclude Include="ProfileManager.h" />
+    <ClInclude Include="RecorderWindow.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="SimpleTest.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Types.h" />
+    <ClInclude Include="UnitTests.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Mega Clicker.rc" />

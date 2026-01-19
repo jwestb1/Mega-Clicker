@@ -38,6 +38,7 @@ void ProfileManager::SaveProfile(const std::wstring& name, const AppConfig& conf
     WriteInt(L"KeyboardEnabled", config.keyboardEnabled);
     WriteStr(L"ClickType", config.leftClick ? L"Left" : L"Right");
     WriteStr(L"KeyChar", config.keyChar);
+    WriteStr(L"MacroName", config.macroName);
     WriteStr(L"Delay", std::to_wstring(config.delay));
     WriteStr(L"Variance", std::to_wstring(config.variance));
 }
@@ -62,6 +63,9 @@ AppConfig ProfileManager::LoadProfile(const std::wstring& name) {
 
     GetPrivateProfileString(L"Settings", L"KeyChar", L"space", buf, 256, fullPath.c_str());
     config.keyChar = buf;
+
+    GetPrivateProfileString(L"Settings", L"MacroName", L"", buf, 256, fullPath.c_str());
+    config.macroName = buf;
 
     GetPrivateProfileString(L"Settings", L"Delay", L"1.0", buf, 256, fullPath.c_str());
     config.delay = _wtof(buf);
